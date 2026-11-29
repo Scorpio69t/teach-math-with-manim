@@ -78,6 +78,7 @@
 | C20 | 模型模块也导出ORIGIN，覆盖Manim的零向量后仍用它摆放屏幕字形模板 | 世界原点使用WORLD_ORIGIN等明确名称或导入别名，屏幕字形模板以零向量排版；检查数字与标签的共同基线和运动中实际帧 | 08-03高清静帧发现u、v、z读数整体低于各自标签，根因是ORIGIN已变为构图用世界平移；别名隔离后361个读数状态行锚点及实际字形检查（2026-11-22） |
 | C21 | 自定义Mobject子类把数字子对象命名为self.height，或在super初始化前赋self.color/self.width，误触基类属性 | 使用height_digits、arrow_color、line_width等明确字段，不覆盖width、height、depth、color等已有属性 | 08-04读数在super初始化前给self.height赋对象触发尺寸setter，报缺少submobjects（2026-11-22）；13-02内部箭头先赋self.color/self.width同样触发未初始化样式，改用独立字段后低清通过（2026-11-29） |
 | C22 | 自定义VGroup把散点容器存为self.points，误占基类几何数组字段 | 使用term_markers等独立名称，保留points为NumPy几何数组；初始化后核对容器类型与实际点位 | 12-01内部制作低清中super初始化重置points，随后points.add报numpy.ndarray没有add；改为term_markers后标准低清通过（2026-11-28） |
+| C23 | 将ValueTracker数值比较得到的NumPy布尔标量直接写入JSON审计 | 比较结果显式用bool转换，数值按需用int/float，数组用tolist；不要用default=str掩盖类型 | 13-03内部制作低清已完成动画，但写审计时NumPy布尔标量报Object of type bool is not JSON serializable；显式转Python bool后标准低清通过（2026-11-29） |
 
 ## D. 工程习惯类
 
