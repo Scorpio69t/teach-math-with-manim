@@ -15,6 +15,7 @@
 | A5 | 2D 运镜场景里 `self.camera.add_fixed_in_frame_mobjects(m)` | 用 updater 钉屏：`pin_to_screen(self.camera, m, "UL")`（每帧按取景框中心与缩放重算位置和尺寸，见 ch06_camera/hud_demo.py） | 该方法只存在于 `ThreeDCamera`（0.21 源码核实），`MovingCamera` 调用报 AttributeError（2026-08-26 第 6 章初稿真机渲染抓获，凭记忆写 API 的代价） |
 | A6 | `TracedPath(tip_dot)` 传 mobject | `TracedPath(tip.get_center)` 传 callable，mobject 另用 updater 驱动 | 当前 CE 版本首参是 traced_point_func，传对象报 `'Dot' object is not callable`（2026-08-28 第15章 FourierStar 事故） |
 | A7 | `DashedVMobject(circle, dash_length=0.06)` | `DashedVMobject(circle, num_dashes=30)` | 当前版本无 dash_length 参数，报 `unexpected keyword argument`（2026-08-28 同场景事故） |
+| A8 | 将十六进制颜色字符串直接传给`interpolate_color` | 先用`ManimColor(value)`转换参与插值的颜色，再调用`interpolate_color` | ManimCE 0.21.0的颜色插值读取颜色对象内部空间，13-01制作版用字符串给投影网格着色时低清报`str`缺少`_internal_space`；显式转换后标准低清通过（2026-11-29） |
 
 ## B. 动画设计类
 
