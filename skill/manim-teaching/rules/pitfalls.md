@@ -78,7 +78,7 @@
 | C20 | 模型模块也导出ORIGIN，覆盖Manim的零向量后仍用它摆放屏幕字形模板 | 世界原点使用WORLD_ORIGIN等明确名称或导入别名，屏幕字形模板以零向量排版；检查数字与标签的共同基线和运动中实际帧 | 08-03高清静帧发现u、v、z读数整体低于各自标签，根因是ORIGIN已变为构图用世界平移；别名隔离后361个读数状态行锚点及实际字形检查（2026-11-22） |
 | C21 | 自定义Mobject子类把数字子对象命名为self.height，或在super初始化前赋self.color/self.width，误触基类属性 | 使用height_digits、arrow_color、line_width等明确字段，不覆盖width、height、depth、color等已有属性 | 08-04读数在super初始化前给self.height赋对象触发尺寸setter，报缺少submobjects（2026-11-22）；13-02内部箭头先赋self.color/self.width同样触发未初始化样式，改用独立字段后低清通过（2026-11-29） |
 | C22 | 自定义VGroup把散点容器存为self.points，误占基类几何数组字段 | 使用term_markers等独立名称，保留points为NumPy几何数组；初始化后核对容器类型与实际点位 | 12-01内部制作低清中super初始化重置points，随后points.add报numpy.ndarray没有add；改为term_markers后标准低清通过（2026-11-28） |
-| C23 | 将ValueTracker数值比较得到的NumPy布尔标量直接写入JSON审计 | 比较结果显式用bool转换，数值按需用int/float，数组用tolist；不要用default=str掩盖类型 | 13-03内部制作低清已完成动画，但写审计时NumPy布尔标量报Object of type bool is not JSON serializable；显式转Python bool后标准低清通过（2026-11-29） |
+| C23 | 将ValueTracker数值比较得到的NumPy布尔标量直接写入JSON审计 | 比较结果显式用bool转换，数值按需用int/float，数组用tolist；不要用default=str掩盖类型 | 13-03内部制作低清已完成动画，但写审计时NumPy布尔标量报Object of type bool is not JSON serializable；显式转Python bool后标准低清通过（2026-11-29）；15-02低清审计中sum(NumPy布尔)产生int64，同样须显式int后写JSON（2026-11-30） |
 | C24 | 对闭合多面体的同一共棱从相邻两面各画一组反向虚线 | 共线重合阶段只画一份规范边；需要分开绘制时统一世界端点方向和虚线相位 | 13-03剪口的两组反向虚线互相填缝，高清12秒部分看成实线；改为每条剪口单份绘制，旧编码先失败、修正编码36个线段/间隙采样通过，最终独立目检通过（2026-11-29） |
 | C25 | 将数码缓存的每个字符分别move_to同一行中心，破坏原字体基线 | 从同一个Text样本复制字形，只改x再整体平移到行锚点，保留字符原有y偏移；检查小数点实际编码位置 | 13-04内部高清角度读数小数点被抬到数字中线，像乘号；原Consolas样本小数点比数字中心低约0.0959场景单位。新增字形基线及编码小数点位置检查，旧版先失败再修正（2026-11-29） |
 | C26 | 坐标范围扩大时，把旧刻度标签全部随位置压缩，只检查曲线没有越界 | 扩轴期间减少到必要刻度，稳定后再显示新范围刻度；逐帧核对相邻标签实际包围盒间距 | 14-02内部高清52秒的0/200/400/600/800/1000挤成一串；保留0与暂停次数对应刻度，并增加整个扩轴过程的文字间距检查（2026-11-29） |
