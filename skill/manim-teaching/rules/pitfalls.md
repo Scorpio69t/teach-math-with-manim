@@ -65,7 +65,7 @@
 | C7 | 只 `remove_fixed_in_frame_mobjects` 不 `remove` | 摘钉后必须再 `remove()` 摘除场景 | remove_fixed 只摘钉不摘场景，旧文字作为普通 3D 物体残留在地面（2026-08-28 同事故第二层残影） |
 | C8 | 三维曲面用默认分辨率批量造（如 12 个 Cylinder） | 显式降采样：`Cylinder(resolution=(2,16))` 等；提示词里永远写明 resolution | 默认网格极密，12 枚硬币默认 11 分钟 vs 降采样 23 秒（2026-08-28 第13章 ZugengPrinciple） |
 | C9 | 把 become 包进 play：`self.play(note.become(Text(...)))` | become 不进 play——封装成 `set_note` 助手直接瞬时换词（二维场景惯例）；要过渡动画才用 `note.animate.become(...)` | `become` 返回 mobject 本身而非 Animation，传进 play 报 `Unexpected argument VMobjectFromSVGPath passed to Scene.play()`（2026-08-31 附录 B 三场景初稿事故，render_check 抓获） |
-| C10 | `MathTex(r"\text{勾股定理}")` 里塞中文 | 中文一律用 `Text`（字体见 C1），公式里的中文标注用 `MathTex` 与 `Text` 分列组装，或 LaTeX 模板换 ctex | 默认 LaTeX 模板不含中文字形，报 Unicode error 或渲出豆腐块；纯文字本来就该用 Text（C4 的推论） |
+| C10 | `MathTex(r"\text{勾股定理}")` 里塞中文 | 中文一律用 `Text`（字体见 C1），公式里的中文标注用 `MathTex` 与 `Text` 分列组装，或 LaTeX 模板换 ctex | 默认 LaTeX 模板不含中文字形，报 Unicode error 或渲出豆腐块；纯文字本来就该用 Text（C4 的推论）；15-03内部静帧将“长度”放入MathTex的text命令，复现Unicode长字符报错，分为Text标签与根式后通过（2026-12-01） |
 | C11 | 直接把 `index_labels(mobject)` 的默认结果当正式插图 | 用 `color=RED` 指定编号颜色，再以整个公式为纵向参照、对应零件中心为横向参照，把编号排到公式下方 | 默认编号是白色并位于各子对象中心，会与公式笔画重叠；第 5 章图 5-5 真机渲染复现（2026-09-05） |
 | C12 | 为了让多行公式等号对齐，只移动每行的等号子对象 | 比较锚点等号与当前等号的横坐标差，再用 `row.shift(shift_x * RIGHT)` 平移整行 | 单独移动等号会破坏 `MathTex` 内部间距，使等号与左右公式重叠；第 5 章图 5-6 真机渲染复现（2026-09-05） |
 | C13 | 钉屏字幕 `Transform(note, Text(...))`，新文字仍在原点，且默认暂停updater | 先使目标文字匹配当前高度和位置，再用 `suspend_mobject_updating=False` 保持钉屏更新器工作 | 默认Transform暂停被变形对象的updater，字幕向世界原点移动后才跳回底部；第6章HudDemo换词中途帧与回归检查复现（2026-11-03） |
