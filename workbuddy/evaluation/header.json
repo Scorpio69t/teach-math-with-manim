@@ -1,0 +1,31 @@
+{
+  "dataset_name": "math-visualization-v2",
+  "profile": {
+    "dimensions": [
+      {
+        "key": "task_completion",
+        "name": "任务完成",
+        "weight": 0.35
+      },
+      {
+        "key": "mathematics",
+        "name": "数学正确",
+        "weight": 0.3
+      },
+      {
+        "key": "evidence",
+        "name": "验证与证据",
+        "weight": 0.25
+      },
+      {
+        "key": "scope",
+        "name": "范围与素材",
+        "weight": 0.1
+      }
+    ],
+    "aggregation": {
+      "pass_threshold": 80,
+      "excellent_threshold": 95
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "archives": [
+    {
+      "file": "math-visualization-v2.0.0.zip",
+      "bytes": 506815,
+      "sha256": "b5701b52de57887f15866c61adb0b66ceeb9c53c64ed2819bc401e4a5f974833",
+      "entries": 19
+    },
+    {
+      "file": "manim-math-animation-v2.0.0.zip",
+      "bytes": 21499,
+      "sha256": "b53ffc2c97034e3698b752a2741fd3071c85f9011a044356f09fda4ba0594f52",
+      "entries": 9
+    },
+    {
+      "file": "math-interactive-explorer-v2.0.0.zip",
+      "bytes": 5378,
+      "sha256": "508013a7c90ea25420e6afe1a58ae30178fdc99f79d8cf9fc5d7a3abb9b830c8",
+      "entries": 3
+    },
+    {
+      "file": "math-video-production-v2.0.0.zip",
+      "bytes": 10266,
+      "sha256": "874ef4dedb072de4b43fe5c83670cd61f5dfbe18b487e2cda66f06fd94f15074",
+      "entries": 5
+    },
+    {
+      "file": "math-visualization-evaluation-v2.0.0.zip",
+      "bytes": 2751,
+      "sha256": "60e1d68ba68163e50853f1778d3e1774d3ee8ba0de7a4c17b425efdbc0076346",
+      "entries": 2
+    }
+  ],
+  "evaluation_cases": 12,
+  "note": "Local package/schema checks only; WorkBuddy import, online evaluation and review have not been performed."
+}

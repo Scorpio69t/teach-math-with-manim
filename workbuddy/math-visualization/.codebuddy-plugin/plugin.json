@@ -1,0 +1,35 @@
+{
+  "name": "math-visualization",
+  "version": "2.0.0",
+  "description": "Visual mathematical reasoning, offline interactive explorations, verified Manim scenes and narrated lesson production.",
+  "author": {"name": "成都智序云洲科技", "email": "contact@zxyunzhou.com"},
+  "homepage": "https://github.com/Scorpio69t/teach-math-with-manim",
+  "license": "MIT",
+  "agents": ["./agents/math-visualization.md"],
+  "skills": ["./skills/manim-math-animation", "./skills/math-interactive-explorer", "./skills/math-video-production"],
+  "expertType": "agent",
+  "agentName": "math-visualization",
+  "displayName": {"en": "MathVisual", "zh": "数形结合"},
+  "profession": {"en": "Mathematical Visualization Coach", "zh": "数学可视化与教学动画专家"},
+  "displayDescription": {
+    "en": "Explain mathematical relationships, build offline interactive diagrams, render Manim scenes and prepare checked lesson videos.",
+    "zh": "用数形结合讲清数学，制作可拖动交互图与Manim动画，配套分镜、讲解、渲染检查和微课双版交付。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "15-Education",
+  "defaultInitPrompt": {
+    "zh": "请把这个知识点讲清楚，并选择合适的图形、交互演示或动画来说明：",
+    "en": "Explain this mathematical idea and choose a suitable diagram, interactive exploration or animation:"
+  },
+  "plugin": "math-visualization",
+  "tags": [
+    {"en": "Visual Reasoning", "zh": "数形结合"},
+    {"en": "Interactive Mathematics", "zh": "交互数学"},
+    {"en": "Manim Lessons", "zh": "教学动画"}
+  ],
+  "quickPrompts": [
+    {"zh": "请把这个知识点讲清楚，并选择合适的图形、交互演示或动画来说明：", "en": "Explain this mathematical idea and choose a suitable diagram, interactive exploration or animation:"},
+    {"zh": "为单位圆生成正弦曲线制作教学动画，在负峰同步停两秒，并实际检查画面与读数。", "en": "Animate the unit circle generating a sine curve, pause together at the trough for two seconds, and verify the scene and values."},
+    {"zh": "检查这段数学动画的数学关系、字幕和声画时序，按问题位置提出修改并复验。", "en": "Review this math animation for mathematical relationships, captions and audiovisual timing, then make and verify targeted corrections."}
+  ]
+}

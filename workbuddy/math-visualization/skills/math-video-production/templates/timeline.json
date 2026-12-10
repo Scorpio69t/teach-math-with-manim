@@ -1,0 +1,10 @@
+{
+  "duration": 12,
+  "coordinate_system": "body_seconds",
+  "cues": [
+    {"start": 0, "end": 4, "text": "先固定同一个坐标系，比较向右一步的变化。"},
+    {"start": 4, "end": 8, "text": "斜率改变时，直线和读数一起更新。"},
+    {"start": 8, "end": 12, "text": "停在零斜率，观察水平线。"}
+  ],
+  "note": "这是时间表格式示例，尚无对应录音；实际窗口按真实讲解时长调整。"
+}

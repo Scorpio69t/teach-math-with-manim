@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数形结合｜二次函数交互探索</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#e6edf5;background:#080e18}
+*{box-sizing:border-box}body{margin:0;padding:28px}main{max-width:1100px;margin:auto}h1{font-size:clamp(23px,4vw,34px);margin:0 0 10px}p{color:#a9bbcd;line-height:1.7}header small{color:#64d5db;letter-spacing:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;margin-top:24px}.card{border:1px solid #25364b;border-radius:18px;background:#101a29;padding:20px;min-width:0}canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y}label{display:block;margin:18px 0;color:#cbd7e7}label span{float:right;color:#f6c773;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#f6c773;margin-top:12px}button{padding:10px 18px;border:1px solid #48707c;border-radius:10px;background:#162f3b;color:#e6edf5;cursor:pointer}#formula{font-size:24px;line-height:1.6;color:#f6c773;overflow-wrap:anywhere}#facts{min-height:115px;white-space:pre-line;line-height:1.8}footer{font-size:13px;color:#8ea2ba;margin-top:20px}.hint{padding:14px 18px;border-left:3px solid #64d5db;background:#101e2b}@media(max-width:740px){body{padding:18px}.grid{grid-template-columns:1fr}.card{padding:14px}#facts{min-height:80px}}
+</style>
+<main>
+<header><small>数形结合 · 离线探索</small><h1>改一个参数，看图像怎样变化</h1><p>坐标轴保持等比例。先试a的正负，再让a恰好等于0。</p></header>
+<div class="grid"><section class="card"><canvas id="plot" width="720" height="720" aria-label="函数图像，横纵单位长度相同" role="img"></canvas></section>
+<section class="card"><div id="formula" aria-live="polite"></div>
+<label for="a">二次项 a<span id="av"></span><input id="a" type="range" min="-2" max="2" step="0.1" value="1"></label>
+<label for="b">一次项 b<span id="bv"></span><input id="b" type="range" min="-3" max="3" step="0.1" value="0"></label>
+<label for="c">常数项 c<span id="cv"></span><input id="c" type="range" min="-3" max="3" step="0.1" value="0"></label>
+<div id="facts" aria-live="polite"></div><button id="reset">恢复初始值</button></section></div>
+<p class="hint">观察任务：保持b、c不变，把a从1调到−1。经过0时，图像还是抛物线吗？再比较a=1与a=−1的对称关系。</p>
+<footer>图像用于探索关系；少数参数的观察不能代替一般证明。视窗外的顶点会在读数中说明。无需网络、账户或额外安装。</footer>
+</main>
+<script>
+'use strict';
+const controls=['a','b','c'].map(id=>document.getElementById(id));
+const canvas=document.getElementById('plot'),ctx=canvas.getContext('2d');
+function model(a,b,c){
+  const type=a===0?(b===0?'常函数':'一次函数'):'二次函数';
+  const vertex=a===0?null:{x:-b/(2*a),y:c-b*b/(4*a)};
+  return {a,b,c,type,vertex,f:x=>a*x*x+b*x+c};
+}
+function number(x){return (Math.abs(x)<1e-9?0:x).toFixed(2);}
+function draw(){
+  const m=model(...controls.map(x=>Number(x.value)));
+  controls.forEach((el,i)=>document.getElementById(el.id+'v').textContent=number([m.a,m.b,m.c][i]));
+  document.getElementById('formula').textContent=`y = ${number(m.a)}x² ${m.b<0?'−':'+'} ${number(Math.abs(m.b))}x ${m.c<0?'−':'+'} ${number(Math.abs(m.c))}`;
+  const visible=m.vertex&&Math.abs(m.vertex.x)<=5&&Math.abs(m.vertex.y)<=5;
+  document.getElementById('facts').textContent=m.type+'\n'+(m.vertex?`顶点 (${number(m.vertex.x)}, ${number(m.vertex.y)})${visible?'':'（视窗外）'}\n${m.a>0?'开口向上':'开口向下'}`:'a = 0，二次项消失；\n此时不使用抛物线顶点公式。');
+  const css=canvas.getBoundingClientRect(),size=Math.max(160,css.width),dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(size*dpr);canvas.height=Math.round(size*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,size,size);const pad=32,side=size-pad*2,unit=side/10;
+  const point=(x,y)=>[pad+(x+5)*unit,pad+(5-y)*unit];
+  function line(x0,y0,x1,y1,color,width=1){ctx.beginPath();ctx.moveTo(...point(x0,y0));ctx.lineTo(...point(x1,y1));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+  ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillStyle='#a9bbcd';
+  for(let i=-5;i<=5;i++){line(i,-5,i,5,'#243348');line(-5,i,5,i,'#243348');if(i!==0){const [x,y]=point(i,0);ctx.fillText(String(i),x,y+17);const [xx,yy]=point(0,i);ctx.fillText(String(i),xx-13,yy+4);}}
+  line(-5,0,5,0,'#9eafc0',1.5);line(0,-5,0,5,'#9eafc0',1.5);
+  ctx.fillText('x',size-pad+12,size/2+5);ctx.fillText('y',size/2+13,pad-9);
+  ctx.save();ctx.beginPath();ctx.rect(pad,pad,side,side);ctx.clip();
+  ctx.beginPath();for(let i=0;i<=600;i++){const x=-5+10*i/600,p=point(x,m.f(x));if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);}ctx.strokeStyle='#f6c773';ctx.lineWidth=3;ctx.stroke();
+  if(visible){ctx.beginPath();ctx.arc(...point(m.vertex.x,m.vertex.y),5,0,Math.PI*2);ctx.fillStyle='#64d5db';ctx.fill();}
+  ctx.restore();return m;
+}
+controls.forEach(el=>el.addEventListener('input',draw));
+document.getElementById('reset').addEventListener('click',()=>{controls.forEach((el,i)=>el.value=i===0?'1':'0');draw();});
+window.addEventListener('resize',draw);
+window.mathviz={model,draw};draw();
+</script>
+</html>
