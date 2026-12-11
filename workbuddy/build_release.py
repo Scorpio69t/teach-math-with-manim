@@ -100,7 +100,7 @@ def build(output):
     results.append(pack(output/f'math-visualization-evaluation-v{version}.zip',{
         'header.json':(evaluation/'header.json').read_bytes(),'cases.jsonl':(evaluation/'cases.jsonl').read_bytes()}))
     report={'version':version,'archives':results,'evaluation_cases':len(cases),
-            'note':'Local package/schema checks only; WorkBuddy import, online evaluation and review have not been performed.'}
+            'note':'This build validates local package/schema only. Consult README and the client run report for WorkBuddy import evidence. This script does not perform online evaluation or official review.'}
     (output/'release-manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     return report
 

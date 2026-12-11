@@ -3,14 +3,14 @@
   "archives": [
     {
       "file": "math-visualization-v2.0.0.zip",
-      "bytes": 506815,
-      "sha256": "b5701b52de57887f15866c61adb0b66ceeb9c53c64ed2819bc401e4a5f974833",
+      "bytes": 507261,
+      "sha256": "23f8d8601fa98eec9746880937ef89eda5d73e92f0dfa44ecec688163f294963",
       "entries": 19
     },
     {
       "file": "manim-math-animation-v2.0.0.zip",
-      "bytes": 21499,
-      "sha256": "b53ffc2c97034e3698b752a2741fd3071c85f9011a044356f09fda4ba0594f52",
+      "bytes": 21507,
+      "sha256": "e880a9b1b5a08e1523d19b24ec4cd76c594ec5dd8deda85ba90855cf1eabf29c",
       "entries": 9
     },
     {
@@ -33,5 +33,5 @@
     }
   ],
   "evaluation_cases": 12,
-  "note": "Local package/schema checks only; WorkBuddy import, online evaluation and review have not been performed."
+  "note": "This build validates local package/schema only. Consult README and the client run report for WorkBuddy import evidence. This script does not perform online evaluation or official review."
 }

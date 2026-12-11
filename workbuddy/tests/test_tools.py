@@ -183,6 +183,16 @@ class MathematicalModelTests(unittest.TestCase):
             self.assertAlmostEqual(m['circle'][1],m['curve'][1])
         self.assertAlmostEqual(mod.model(1.5*math.pi)['curve'][1],-1)
 
+    def test_circle_accepts_zero_and_positive_teaching_pause(self):
+        from manim import tempconfig
+        mod=load(ANIMATION/'templates/unit_circle_scene.py','circle_pause_test')
+        with tempfile.TemporaryDirectory() as tmp:
+            with tempconfig({'dry_run':True,'media_dir':tmp,'verbosity':'ERROR'}):
+                for pause in (0.0,2.0):
+                    with self.subTest(pause=pause):
+                        mod.TROUGH_PAUSE=pause
+                        mod.UnitCircleScene(skip_animations=True).render()
+
     def test_triangle_rigid_rotation_preserves_angle(self):
         import math
         import numpy as np

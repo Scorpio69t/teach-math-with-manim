@@ -57,7 +57,8 @@ class UnitCircleScene(Scene):
             self.play(angle.animate.set_value(target),run_time=1.5,rate_func=linear)
             if target==3*PI/2:
                 caption.become(Text('负峰：圆上点、投影和描点一起停在高度−1。',font=FONT,font_size=25).move_to(anchor))
-                self.wait(TROUGH_PAUSE)
+                if TROUGH_PAUSE > 0:
+                    self.wait(TROUGH_PAUSE)
             else:
                 self.wait(.5)
         caption.become(Text('一圈对应0到2π，形成一个完整周期。',font=FONT,font_size=25).move_to(anchor))
